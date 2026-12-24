@@ -51,6 +51,8 @@ input:
 		mov si, kb
 		cmp al, 0x0d
 		je .done
+		cmp al, 0x08
+		je .bs
 		mov [di], al
 		inc di
 		mov byte [di], 0
@@ -59,6 +61,8 @@ input:
 	.done:
 		mov si, buffer
 		ret
+	.bs:
+		jmp .type
 strcmp: ; si string to compare to di
 	.next:
 		mov al, [si]
