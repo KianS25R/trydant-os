@@ -142,6 +142,18 @@ pow:
 	.done:
 		ret
 
+fact:
+	mov ax, 1
+	mov cx, 1
+	.loop:
+		cmp cx, si
+		je .done
+		mul cx
+		add cx, 1
+		jmp .loop
+	.done:
+		ret
+
 welcome db "Welcome to trydant OS", 0
 kb db 0, 0
 times 2048-($-$$) db 0
