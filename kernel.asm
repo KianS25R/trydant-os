@@ -138,6 +138,7 @@ pow:
 		je .done
 		mul si
 		add cx, 1
+		jmp .loop
 	.done:
 		ret
 
