@@ -5,6 +5,7 @@
 
 section .bss
 	buffer: resb 64
+	dest: resb 64
 
 section .text
 
@@ -58,7 +59,7 @@ input:
 	.done:
 		mov si, buffer
 		ret
-strcmp:
+strcmp: ; si string to compare to di
 	.next:
 		mov al, [si]
 		cmp al, [di]
@@ -79,7 +80,41 @@ clrbuf:
 	mov di, buffer
 	ret
 
-print:
+strcpy: ; copies su to di
+	.loop:
+		mov al, [si]
+		test al, al
+		jz .done
+		mov [di], al
+		inc si
+		inc di
+		jmp .loop
+	.done:
+		ret
+		
+strcat: ; concats bp to si and sends it to the adress in di
+	.first:
+		mov al, [si]
+		test al, al
+		jz .next
+		mov [di], al
+		inc si
+		inc di
+		jmp .first
+	.next:
+		mov al, [bp]
+		test al, al
+		jz .done
+		mov [di], al
+		inc bp
+		inc di
+		jmp .next
+	.done:
+		mov [di], al 
+		ret
+
+
+print: ; prints si with style of bl
 	xor cx, 0x05
 	.ploop:
 		lodsb
@@ -97,6 +132,4 @@ print:
 
 welcome db "Welcome to trydant OS", 0
 kb db 0, 0
-
-mode db "what mode do you want to enter? (32/64): ",0
 times 2048-($-$$) db 0
