@@ -144,12 +144,12 @@ pow:
 
 fact:
 	mov ax, 1
-	mov cx, 1
+	mov cx, si
 	.loop:
-		cmp cx, si
+		cmp cx, 1
 		je .done
 		mul cx
-		add cx, 1
+		dec cx
 		jmp .loop
 	.done:
 		ret
