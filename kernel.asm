@@ -62,7 +62,13 @@ input:
 		mov si, buffer
 		ret
 	.bs:
+		dec di
+		dec dl
+		mov byte [di], 0
+		mov si, 0x00
+		call print
 		jmp .type
+
 strcmp: ; si string to compare to di
 	.next:
 		mov al, [si]
