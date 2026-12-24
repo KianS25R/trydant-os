@@ -130,33 +130,14 @@ print: ; prints si with style of bl
 	.done:
 		ret
 
-multiply:
-	xor ax, ax
-	mov bp, 0
-	.loop:
-		cmp bp, di
-		je .done
-		add ax, si
-		add bp, 1
-		jmp .loop
-	.done:
-		ret
-
 pow:
-	xor ax, ax
-	mov bp, ax
-	mov bp, 0
 	mov ax, 1
-	mov dx, si
-	mov r8w, di
+	mov cx, 0
 	.loop:
-		cmp bp, r8w
+		cmp cx, di
 		je .done
-		mov di, dx
-		mov si, ax
-		call multiply
-		add bp, 1
-		jmp .loop
+		mul si
+		add cx, 1
 	.done:
 		ret
 
