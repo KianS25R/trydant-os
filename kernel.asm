@@ -155,6 +155,7 @@ pow:
 		mov di, dx
 		mov si, ax
 		call multiply
+		add bp, 1
 		jmp .loop
 	.done:
 		ret
