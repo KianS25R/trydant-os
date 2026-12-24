@@ -6,6 +6,7 @@
 section .bss
 	buffer: resb 64
 	dest: resb 64
+	name: resb 64
 
 section .text
 
@@ -13,6 +14,14 @@ cld
 call clrscreen
 mov bl, 0x1F
 mov si, welcome
+call print
+call newline 
+mov si, askname
+mov di, name
+call input
+mov si, name
+mov bp, dest
+call newline
 call print
 
 hang:
@@ -160,5 +169,7 @@ fact:
 		ret
 
 welcome db "Welcome to trydant OS", 0
+askname db "what is your name?: ", 0
+hname db "Hello ", 0
 kb db 0, 0
 times 2048-($-$$) db 0
