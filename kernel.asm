@@ -130,6 +130,16 @@ print: ; prints si with style of bl
 	.done:
 		ret
 
+multiply:
+	mov bp, 0
+	.loop:
+		cmp bp, di
+		je .done
+		add ax, si
+		jmp .loop
+	.done:
+		ret
+
 welcome db "Welcome to trydant OS", 0
 kb db 0, 0
 times 2048-($-$$) db 0
