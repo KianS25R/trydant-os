@@ -136,6 +136,7 @@ multiply:
 		cmp bp, di
 		je .done
 		add ax, si
+		add bp, 1
 		jmp .loop
 	.done:
 		ret
