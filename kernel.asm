@@ -139,6 +139,7 @@ multiply:
 		add bp, 1
 		jmp .loop
 	.done:
+		add ax, si
 		ret
 
 welcome db "Welcome to trydant OS", 0
