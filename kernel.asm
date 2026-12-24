@@ -145,10 +145,14 @@ multiply:
 pow:
 	mov bp, 0
 	mov ax, 1
+	mov dx, si
+	mov r8w, di
 	.loop:
-		cmp bp, di
+		cmp bp, r8w
 		je .done
-		mov di, si
+		mov di, dx
+		mov si, ax
+		call multiply
 
 welcome db "Welcome to trydant OS", 0
 kb db 0, 0
