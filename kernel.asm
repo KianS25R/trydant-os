@@ -20,8 +20,9 @@ mov si, askname
 mov di, name
 call input
 mov si, name
-mov bp, dest
+mov bp, hname
 call newline
+call strcat
 call print
 
 hang:
