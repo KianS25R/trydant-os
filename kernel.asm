@@ -143,6 +143,8 @@ multiply:
 		ret
 
 pow:
+	xor ax, ax
+	mov bp, ax
 	mov bp, 0
 	mov ax, 1
 	mov dx, si
@@ -153,6 +155,9 @@ pow:
 		mov di, dx
 		mov si, ax
 		call multiply
+		jmp .loop
+	.done:
+		ret
 
 welcome db "Welcome to trydant OS", 0
 kb db 0, 0
