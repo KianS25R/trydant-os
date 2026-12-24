@@ -142,6 +142,14 @@ multiply:
 	.done:
 		ret
 
+pow:
+	mov bp, 0
+	mov ax, 1
+	.loop:
+		cmp bp, di
+		je .done
+		mov di, si
+
 welcome db "Welcome to trydant OS", 0
 kb db 0, 0
 times 2048-($-$$) db 0
