@@ -106,6 +106,18 @@ strcpy: ; copies su to di
 	.done:
 		ret
 		
+strlen:
+	mov ax, 0
+	.loop:
+		mov al, [si]
+		test al, al
+		jz .done
+		add ax, 1
+		inc si
+		jmp .loop
+	.done:
+		ret
+
 strcat: ; concats bp to si and sends it to the adress in di
 	.first:
 		mov al, [si]
