@@ -17,17 +17,55 @@ mov si, welcome
 call print
 call newline 
 mov si, askname
-mov di, name
 call input
-mov si, name
-mov bp, hname
+mov bp, si
+mov si, hname
+mov di, dest
 call newline
 call strcat
+mov si, dest
+call clrscreen
 call print
+call newline
+call newline
+mov si, pkey
+call input
+call egraphics
+mov si, 0x64
+mov bx, 0xA0
+mov cl, 0x4
+call drawpix
+mov si, 0x64
+mov bx, 0xA0
+mov cx, 0x44
+mov dl, 0x4
+call drawhline
+mov si, 0x20
+mov bx, 0xA0
+mov cx, 0x44
+mov dl, 0x4
+call drawvline
+
+L1:
+	cmp bx, 0xE3
+	je Done
+	add bx, 0x01
+	call drawvline
+	jmp L1
+	
+Done:
+
+call gkey
+cmp al, 0x77
+jne Done
+call clrscreen
 
 hang:
 	hlt
 	jmp hang
+
+%include "graphics.asm"
+%include "keybinds.asm"
 
 clrscreen:
 	mov ax, 0x0600
@@ -184,5 +222,6 @@ fact:
 welcome db "Welcome to trydant OS", 0
 askname db "what is your name?: ", 0
 hname db "Hello ", 0
+pkey db "press any key to continue", 0
 kb db 0, 0
 times 2048-($-$$) db 0
